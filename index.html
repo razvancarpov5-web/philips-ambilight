@@ -1,1 +1,29 @@
 
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ambilight API Scanner</title>
+</head>
+<body style="background:#111;color:white;font:18px Arial;padding:25px">
+<h2>AMBILIGHT API SCANNER</h2>
+<pre id="result">Scanning...</pre>
+
+<script>
+const apis = {
+  mediaDevices: !!navigator.mediaDevices,
+  getDisplayMedia: !!navigator.mediaDevices?.getDisplayMedia,
+  getUserMedia: !!navigator.mediaDevices?.getUserMedia,
+  captureStream: !!HTMLCanvasElement.prototype.captureStream,
+  videoCaptureStream: !!HTMLVideoElement.prototype.captureStream,
+  getVideoPlaybackQuality: !!HTMLVideoElement.prototype.getVideoPlaybackQuality,
+  requestVideoFrameCallback: !!HTMLVideoElement.prototype.requestVideoFrameCallback,
+  webgl: !!document.createElement("canvas").getContext("webgl"),
+  webgl2: !!document.createElement("canvas").getContext("webgl2")
+};
+
+document.getElementById("result").textContent =
+Object.entries(apis).map(([k,v]) => k + ": " + v).join("\n");
+</script>
+</body>
+</html>
