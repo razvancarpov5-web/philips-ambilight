@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ambilight Screen Test</title>
+</head>
+<body style="background:#111;color:white;font-family:Arial;text-align:center;padding:30px">
+
+<h2>AMBILIGHT - TITAN OS</h2>
+<p id="status">Se verifică funcțiile browserului...</p>
+<button onclick="testScreen()">TESTEAZĂ CAPTURAREA ECRANULUI</button>
+<pre id="result"></pre>
+
+<script>
+const result = document.getElementById("result");
+
+result.textContent =
+"mediaDevices: " + !!navigator.mediaDevices + "\n" +
+"getDisplayMedia: " +
+!!(navigator.mediaDevices &&
+navigator.mediaDevices.getDisplayMedia);
+
+async function testScreen() {
+  try {
+    const stream =
+      await navigator.mediaDevices.getDisplayMedia({
+        video: true
+      });
+
+    document.getElementById("status").textContent =
+      "CAPTURARE ACTIVĂ!";
+
+    const video = document.createElement("video");
+    video.srcObject = stream;
+    video.autoplay = true;
+    video.style.width = "80%";
+    document.body.appendChild(video);
+
+  } catch (e) {
+    document.getElementById("status").textContent =
+      "EROARE: " + e.name + " - " + e.message;
+  }
+}
+</script>
+</body>
+</html>
